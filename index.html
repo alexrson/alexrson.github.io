@@ -2,139 +2,22 @@
 <html>
 <body>
 
-<h2>Decoder App</h2>
+<h2>3D Print project</h2>
 
-Message:
-<p style="font-size:70px" id="message">- </p>
-<p style="font-size:70px" id="numbers">- </p>
-<p style="font-size:70px" id="row"> Row: </p>
-
-
-<button style="height:140px;width:140px;font-size:50px" type="button" onclick="click1()">1</button>
-<button style="height:140px;width:140px;font-size:50px" type="button" onclick="click2()">2</button>
-<button style="height:140px;width:140px;font-size:50px"type="button" onclick="click3()">3</button>
-<button style="height:140px;width:140px;font-size:50px" type="button" onclick="click4()">4</button>
-<button style="height:140px;width:140px;font-size:50px" type="button" onclick="click5()">5</button>
+<h3>Problem:</h3> plastic fan piece has broken making it lean forward and putting it at risk of further breaking
 <br>
-<button style="height:140px;width:340px;font-size:40px" type="button" onclick="clickDelete()">Delete</button>
-
-<button style="height:140px;width:340px;font-size:40px" type="button" onclick="clickSpace()">Space</button>
+<img src="images/broken1.png" alt="Brief description of the image" style="width: 25%; height: auto;">
+<img src="images/broken2.png" alt="Brief description of the image" style="width: 25%; height: auto;">
 <br>
-<button style="height:140px;width:340px;font-size:40px" type="button" onclick="clickClear()">Clear</button>
-
-<script>
-    var state = 0;
-    var row = -1;
-    var alphabet = "abcdefghijklmnopqrstuvwxy";
-function click1() {
-    document.getElementById("numbers").innerHTML += "1";
-    if (state == 0)
-    {
-        state = 1;
-        row = 1;
-        document.getElementById("row").innerHTML = "Row: 1 (A, B, C, D, E)";
-    } 
-    else
-    {
-      document.getElementById("message").innerHTML += alphabet[row * 5 -6 + 1];
-      state = 0;
-    }
-}
-function click2() {
-    document.getElementById("numbers").innerHTML += "2";
-    if (state == 0)
-    {
-        state = 1;
-        row = 2;
-        document.getElementById("row").innerHTML = "Row: 2 (FGHIJ)";
-    } 
-    else
-    {
-      document.getElementById("message").innerHTML += alphabet[row * 5 -6 + 2];
-      state = 0;
-        document.getElementById("row").innerHTML = "Row: ";
-    }
-}
-function click3() {
-    document.getElementById("numbers").innerHTML += "3";
-    if (state == 0)
-    {
-        state = 1;
-        row = 3;
-        document.getElementById("row").innerHTML = "Row: 3 (KLMNO)";
-    } 
-    else
-    {
-      document.getElementById("message").innerHTML += alphabet[row * 5 -6 + 3];
-      state = 0;
-        document.getElementById("row").innerHTML = "Row: ";
-    }
-}
-function click4() {
-    document.getElementById("numbers").innerHTML += "4";
-    if (state == 0)
-    {
-        state = 1;
-        row = 4;
-        document.getElementById("row").innerHTML = "Row: 4 (PQRST)";
-    } 
-    else
-    {
-      document.getElementById("message").innerHTML += alphabet[row * 5 -6 + 4];
-      state = 0;
-        document.getElementById("row").innerHTML = "Row: ";
-    }
-}
-function click5() {
-    document.getElementById("numbers").innerHTML += "5";
-    if (state == 0)
-    {
-        state = 1;
-        row = 5;
-        document.getElementById("row").innerHTML = "Row: 5 (UVWXY)";
-    } 
-    else
-    {
-      document.getElementById("message").innerHTML += alphabet[row * 5 -6 + 5];
-      state = 0;
-        document.getElementById("row").innerHTML = "Row: ";
-    }
-}
-function clickSpace() {
-    document.getElementById("message").innerHTML += " ";
-    document.getElementById("numbers").innerHTML += "  ";
-    state = 0;
-}
-
-function clickDelete() {
-
-    row = -1; 
-    document.getElementById("row").innerHTML = "Row: ";
-    if (document.getElementById("message").innerHTML.substring(document.getElementById("message").innerHTML.length - 1) == " ")
-    {
-      document.getElementById("message").innerHTML = document.getElementById("message").innerHTML.substring(0, document.getElementById("message").innerHTML.length - 1)
-        return
-    }
-
-    document.getElementById("message").innerHTML = document.getElementById("message").innerHTML.substring(0, document.getElementById("message").innerHTML.length - 1)
-
-    if (state == 0) {
-    document.getElementById("numbers").innerHTML = document.getElementById("numbers").innerHTML.substring(0, document.getElementById("numbers").innerHTML.length - 2)
-    }
-    else {
-    document.getElementById("numbers").innerHTML = document.getElementById("numbers").innerHTML.substring(0, document.getElementById("numbers").innerHTML.length - 3)
-    }
-    state = 0;
-}
-
-function clickClear() {
-    document.getElementById("message").innerHTML = "- ";
-    document.getElementById("numbers").innerHTML = "- ";
-    row = -1; 
-    document.getElementById("row").innerHTML = "Row: ";
-    state = 0;
-}
-</script>
-
+<h3>Solution:</h3> 3D printed collar that wraps around the broken part of the fan, holds it upright and prevents further breaking. I'm not a 3D modeler, but I just chatted with AI on my phone and sent some photos, until I got something that looked good.
+<br>
+<img src="images/printlapse.gif" alt="Brief description of the image" style="width: 25%; height: auto;">
+<br>
+<h3>Results:</h3> And it fits snugly. This is the second draft, the first didn't have deep enough grooves.<br>
+The fan is more upright, if not completely so. But the more important thing is it is no longer at risk of breaking completely.
+<br>
+<img src="images/fixed1.png" alt="Brief description of the image" style="width: 25%; height: auto;">
+<img src="images/fixed2.jpg.png" alt="Brief description of the image"style="width: 25%; height: auto;">
+<h3> Conclusion:</h3> I saved myself the cost of replacing a fan (~$40) by 3D printing a part. This kind of a custom fix was only really time effective because of AI. It took me little time and no 3D modeling skill to make this design. 
 </body>
 </html> 
